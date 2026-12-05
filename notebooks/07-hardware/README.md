@@ -13,10 +13,10 @@ How circuits are mapped onto restricted connectivity and native gates, followed 
 
 ## Notebooks
 
-| # | Notebook | What it does | Key result | SDK |
-|:-:|:--|:--|:--|:--|
-| 01 | [Transpilation & routing](01_transpilation_and_routing.ipynb) | Layout, routing and optimisation levels on a heavy-hex fake backend. | noise-aware layout ESP 0.85 vs. 0.67 trivial; heavy-hex routing costs | Qiskit transpiler |
-| 02 | [Experiments on IBM Quantum hardware](02_ibm_hardware_experiments.ipynb) | GHZ, tomography, teleportation, algorithms, RB, repetition code and ZNE on ibm_fez, with an IQM Garnet comparison. | 11 experiments on `ibm_fez` (137 s QPU): CHSH S = 2.675, Bell F = 0.958, repetition-code suppression d = 3 → 5 | Qiskit Runtime |
+| # | Notebook | What it does | Key result | Open in |
+|:-:|:--|:--|:--|:-:|
+| **01** | [**Transpilation & routing**](01_transpilation_and_routing.ipynb)<br/><sub>Qiskit transpiler</sub> | Layout, routing and optimisation levels on a heavy-hex fake backend. | noise-aware layout ESP 0.85 vs. 0.67 trivial; heavy-hex routing costs | <a href="https://colab.research.google.com/github/junyi4quantum/quantum-lab/blob/main/notebooks/07-hardware/01_transpilation_and_routing.ipynb"><img src="https://img.shields.io/badge/Colab-F9AB00?logo=googlecolab&logoColor=white" alt="Open in Colab"/></a> <a href="https://kaggle.com/kernels/welcome?src=https://github.com/junyi4quantum/quantum-lab/blob/main/notebooks/07-hardware/01_transpilation_and_routing.ipynb"><img src="https://img.shields.io/badge/Kaggle-20BEFF?logo=kaggle&logoColor=white" alt="Open in Kaggle"/></a> |
+| **02** | [**Experiments on IBM Quantum hardware**](02_ibm_hardware_experiments.ipynb)<br/><sub>Qiskit Runtime</sub> | GHZ, tomography, teleportation, algorithms, RB, repetition code and ZNE on ibm_fez, with an IQM Garnet comparison. | 11 experiments on `ibm_fez` (137 s QPU): CHSH S = 2.675, Bell F = 0.958, repetition-code suppression d = 3 → 5 | <a href="https://colab.research.google.com/github/junyi4quantum/quantum-lab/blob/main/notebooks/07-hardware/02_ibm_hardware_experiments.ipynb"><img src="https://img.shields.io/badge/Colab-F9AB00?logo=googlecolab&logoColor=white" alt="Open in Colab"/></a> <a href="https://kaggle.com/kernels/welcome?src=https://github.com/junyi4quantum/quantum-lab/blob/main/notebooks/07-hardware/02_ibm_hardware_experiments.ipynb"><img src="https://img.shields.io/badge/Kaggle-20BEFF?logo=kaggle&logoColor=white" alt="Open in Kaggle"/></a> |
 
 ## Selected figures
 

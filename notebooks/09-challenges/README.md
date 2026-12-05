@@ -13,10 +13,10 @@ Eight compact problems, each with a task, a solution and an automatic check: swa
 
 ## Notebooks
 
-| # | Notebook | What it does | Key result | SDK |
-|:-:|:--|:--|:--|:--|
-| 01 | [Part 1](01_challenges_part1.ipynb) | Swap test, Hadamard test, one-CNOT state preparation, quantum Zeno effect. | swap test, Hadamard test, 1-CNOT state prep, quantum Zeno | PennyLane |
-| 02 | [Part 2](02_challenges_part2.ipynb) | GHZ game, variational compilation, optimal cloner (fidelity 5/6), bomb tester. | GHZ game, variational compilation, optimal cloner (5/6), bomb tester | PennyLane |
+| # | Notebook | What it does | Key result | Open in |
+|:-:|:--|:--|:--|:-:|
+| **01** | [**Part 1**](01_challenges_part1.ipynb)<br/><sub>PennyLane</sub> | Swap test, Hadamard test, one-CNOT state preparation, quantum Zeno effect. | swap test, Hadamard test, 1-CNOT state prep, quantum Zeno | <a href="https://colab.research.google.com/github/junyi4quantum/quantum-lab/blob/main/notebooks/09-challenges/01_challenges_part1.ipynb"><img src="https://img.shields.io/badge/Colab-F9AB00?logo=googlecolab&logoColor=white" alt="Open in Colab"/></a> <a href="https://kaggle.com/kernels/welcome?src=https://github.com/junyi4quantum/quantum-lab/blob/main/notebooks/09-challenges/01_challenges_part1.ipynb"><img src="https://img.shields.io/badge/Kaggle-20BEFF?logo=kaggle&logoColor=white" alt="Open in Kaggle"/></a> |
+| **02** | [**Part 2**](02_challenges_part2.ipynb)<br/><sub>PennyLane</sub> | GHZ game, variational compilation, optimal cloner (fidelity 5/6), bomb tester. | GHZ game, variational compilation, optimal cloner (5/6), bomb tester | <a href="https://colab.research.google.com/github/junyi4quantum/quantum-lab/blob/main/notebooks/09-challenges/02_challenges_part2.ipynb"><img src="https://img.shields.io/badge/Colab-F9AB00?logo=googlecolab&logoColor=white" alt="Open in Colab"/></a> <a href="https://kaggle.com/kernels/welcome?src=https://github.com/junyi4quantum/quantum-lab/blob/main/notebooks/09-challenges/02_challenges_part2.ipynb"><img src="https://img.shields.io/badge/Kaggle-20BEFF?logo=kaggle&logoColor=white" alt="Open in Kaggle"/></a> |
 
 ## Selected figures
 

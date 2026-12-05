@@ -1,0 +1,13 @@
+# Unpinned dependencies for running the notebooks on Google Colab / Kaggle.
+# Colab ships its own numpy/scipy/matplotlib; pinning them here would force a runtime restart.
+qiskit>=2.1
+qiskit-aer
+qiskit-ibm-runtime
+pennylane
+cirq-core
+stim
+pymatching
+qdk
+scikit-learn
+networkx
+pylatexenc

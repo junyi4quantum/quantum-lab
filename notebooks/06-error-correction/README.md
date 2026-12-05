@@ -13,10 +13,10 @@ Repetition and phase-flip codes with feed-forward correction, Shor's nine-qubit 
 
 ## Notebooks
 
-| # | Notebook | What it does | Key result | SDK |
-|:-:|:--|:--|:--|:--|
-| 01 | [Repetition & Shor codes](01_repetition_and_shor_codes.ipynb) | Bit-flip, phase-flip and Shor codes with mid-circuit syndrome measurement. | Shor code corrects all 36 single-qubit error cases (F = 1.000000) | Qiskit dynamic circuits |
-| 02 | [Surface-code threshold](02_surface_code_threshold_stim.ipynb) | Rotated surface-code memory in Stim, decoded with PyMatching; threshold and Λ. | threshold ≈ 0.67%; Λ(5→7) = 3.4 at p = 0.2% | Stim + PyMatching |
+| # | Notebook | What it does | Key result | Open in |
+|:-:|:--|:--|:--|:-:|
+| **01** | [**Repetition & Shor codes**](01_repetition_and_shor_codes.ipynb)<br/><sub>Qiskit dynamic circuits</sub> | Bit-flip, phase-flip and Shor codes with mid-circuit syndrome measurement. | Shor code corrects all 36 single-qubit error cases (F = 1.000000) | <a href="https://colab.research.google.com/github/junyi4quantum/quantum-lab/blob/main/notebooks/06-error-correction/01_repetition_and_shor_codes.ipynb"><img src="https://img.shields.io/badge/Colab-F9AB00?logo=googlecolab&logoColor=white" alt="Open in Colab"/></a> <a href="https://kaggle.com/kernels/welcome?src=https://github.com/junyi4quantum/quantum-lab/blob/main/notebooks/06-error-correction/01_repetition_and_shor_codes.ipynb"><img src="https://img.shields.io/badge/Kaggle-20BEFF?logo=kaggle&logoColor=white" alt="Open in Kaggle"/></a> |
+| **02** | [**Surface-code threshold**](02_surface_code_threshold_stim.ipynb)<br/><sub>Stim + PyMatching</sub> | Rotated surface-code memory in Stim, decoded with PyMatching; threshold and Λ. | threshold ≈ 0.67%; Λ(5→7) = 3.4 at p = 0.2% | <a href="https://colab.research.google.com/github/junyi4quantum/quantum-lab/blob/main/notebooks/06-error-correction/02_surface_code_threshold_stim.ipynb"><img src="https://img.shields.io/badge/Colab-F9AB00?logo=googlecolab&logoColor=white" alt="Open in Colab"/></a> <a href="https://kaggle.com/kernels/welcome?src=https://github.com/junyi4quantum/quantum-lab/blob/main/notebooks/06-error-correction/02_surface_code_threshold_stim.ipynb"><img src="https://img.shields.io/badge/Kaggle-20BEFF?logo=kaggle&logoColor=white" alt="Open in Kaggle"/></a> |
 
 ## Selected figures
 
