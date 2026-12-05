@@ -34,12 +34,11 @@ def repo_root(start: Path | None = None) -> Path:
     return Path.cwd()
 
 
-def savefig(fig, name: str) -> Path:
+def savefig(fig, name: str) -> None:
     """Save a figure into <repo>/figures/<name>.png (used by the README gallery)."""
     out = repo_root() / "figures" / f"{name}.png"
     out.parent.mkdir(exist_ok=True)
     fig.savefig(out)
-    return out
 
 
 def plot_distribution(ax, dists: dict, title: str = "", top: int | None = None, colors=None):
