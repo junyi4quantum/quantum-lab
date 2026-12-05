@@ -27,3 +27,20 @@ def test_extrapolators_exact_on_polynomials():
     s = [1, 3, 5]
     assert m.richardson_extrapolate(s, [1 - 0.1 * x + 0.01 * x * x for x in s]) == pytest.approx(1.0)
     assert m.linear_extrapolate(s, [0.9 - 0.05 * x for x in s]) == pytest.approx(0.9)
+
+
+def test_tensored_fast_path_matches_full_inversion():
+    rng = np.random.default_rng(4)
+    mats = [m.assignment_matrix_1q(0.97 - 0.01 * q, 0.93 + 0.005 * q) for q in range(5)]
+    A = m.tensored_matrix(mats)
+    ideal = rng.dirichlet(np.ones(32))
+    counts = {format(i, "05b"): int(round(1e7 * p)) for i, p in enumerate(A @ ideal)}
+    fast = m.mitigate_tensored(counts, mats, 5, project=False)
+    slow = m.mitigate_readout(counts, A, 5, method="inverse")
+    for k in set(fast) | set(slow):
+        assert fast.get(k, 0) == pytest.approx(slow.get(k, 0), abs=1e-6)
+
+
+def test_simplex_projection():
+    q = m.project_to_simplex(np.array([0.7, 0.4, -0.1]))
+    assert q.min() >= 0 and q.sum() == pytest.approx(1.0)

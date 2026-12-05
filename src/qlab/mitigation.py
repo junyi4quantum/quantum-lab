@@ -38,6 +38,29 @@ def mitigate_readout(counts: dict, A: np.ndarray, n: int, method: str = "lstsq")
     return {format(i, f"0{n}b"): float(v) for i, v in enumerate(q) if abs(v) > 1e-12}
 
 
+def project_to_simplex(q: np.ndarray) -> np.ndarray:
+    """Closest probability vector in the 2-norm (Smolin, Gambetta & Smith 2012 procedure)."""
+    order = np.argsort(q)[::-1]; w = q[order].astype(float); out = np.zeros_like(w); acc = 0.0
+    for i in range(len(w) - 1, -1, -1):
+        if w[i] + acc / (i + 1) >= 0:
+            out[: i + 1] = w[: i + 1] + acc / (i + 1)
+            break
+        acc += w[i]
+    res = np.empty_like(out); res[order] = out
+    return res
+
+
+def mitigate_tensored(counts: dict, mats: list[np.ndarray], n: int, project: bool = True) -> dict:
+    """Readout correction with per-qubit 2x2 matrices [q0, q1, ...] in O(n 2^n): apply A_q^{-1} along each axis."""
+    t = counts_vector(counts, n).reshape([2] * n)             # axis k <-> qubit n-1-k (big-endian reshape)
+    for q, A in enumerate(mats[:n]):
+        t = np.moveaxis(np.tensordot(np.linalg.inv(A), t, axes=([1], [n - 1 - q])), 0, n - 1 - q)
+    q = t.reshape(-1)
+    if project:
+        q = project_to_simplex(q)
+    return {format(i, f"0{n}b"): float(v) for i, v in enumerate(q) if abs(v) > 1e-12}
+
+
 def fold_gates(qc: QuantumCircuit, scale: int) -> QuantumCircuit:
     """Global unitary folding U -> U (U^dag U)^k with scale = 2k+1 (measurements stripped & re-added)."""
     if scale < 1 or scale % 2 == 0:

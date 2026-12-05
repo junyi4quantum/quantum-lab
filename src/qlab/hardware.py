@@ -2,12 +2,14 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from .viz import repo_root
 
 
 def data_dir() -> Path:
-    d = repo_root() / "data" / "hardware"
+    """<repo>/data/hardware, or the folder named by $QLAB_HARDWARE_DIR (useful for re-running on another device's data)."""
+    d = Path(os.environ["QLAB_HARDWARE_DIR"]) if os.environ.get("QLAB_HARDWARE_DIR") else repo_root() / "data" / "hardware"
     d.mkdir(parents=True, exist_ok=True)
     return d
 
