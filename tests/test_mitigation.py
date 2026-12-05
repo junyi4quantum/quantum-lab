@@ -1,0 +1,29 @@
+import numpy as np
+import pytest
+from qiskit import QuantumCircuit
+from qiskit.quantum_info import Operator
+from qlab import mitigation as m
+
+
+def test_readout_inversion_recovers_ideal_distribution():
+    A = m.tensored_matrix([m.assignment_matrix_1q(0.97, 0.92), m.assignment_matrix_1q(0.95, 0.90)])
+    ideal = np.array([0.5, 0, 0, 0.5])
+    noisy = A @ ideal
+    counts = {format(i, "02b"): int(round(1e6 * p)) for i, p in enumerate(noisy)}
+    fixed = m.mitigate_readout(counts, A, 2)
+    assert fixed.get("00", 0) == pytest.approx(0.5, abs=1e-3)
+    assert fixed.get("11", 0) == pytest.approx(0.5, abs=1e-3)
+
+
+@pytest.mark.parametrize("scale", [1, 3, 5])
+def test_folding_preserves_unitary(scale):
+    qc = QuantumCircuit(2); qc.h(0); qc.cx(0, 1); qc.rz(0.3, 1)
+    folded = m.fold_gates(qc, scale).remove_final_measurements(inplace=False)
+    assert Operator(folded).equiv(Operator(qc))
+    assert folded.count_ops()["cx"] == scale
+
+
+def test_extrapolators_exact_on_polynomials():
+    s = [1, 3, 5]
+    assert m.richardson_extrapolate(s, [1 - 0.1 * x + 0.01 * x * x for x in s]) == pytest.approx(1.0)
+    assert m.linear_extrapolate(s, [0.9 - 0.05 * x for x in s]) == pytest.approx(0.9)

@@ -1,0 +1,26 @@
+# Core numerics / plotting
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2
+pandas
+seaborn
+networkx==3.7
+scikit-learn==1.9.1
+
+# Quantum SDKs
+qiskit==2.6.3
+qiskit-aer==0.18.4
+qiskit-ibm-runtime==0.52.1
+pennylane==0.45.1
+qdk==1.34.0            # Microsoft Quantum Development Kit (Q#)
+cirq-core==1.7.0
+stim==1.16.0
+pymatching==2.4.0
+pylatexenc             # mpl circuit drawer
+
+# Notebook tooling
+jupyterlab
+ipykernel
+nbclient
+nbformat
+pytest
