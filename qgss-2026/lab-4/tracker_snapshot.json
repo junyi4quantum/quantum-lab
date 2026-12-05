@@ -1,0 +1,77 @@
+{
+ "source": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io (data/<tracker>/submissions.json)",
+ "retrieved": "2026-12-04",
+ "entries": [
+  {
+   "createdAt": "2025-11-20T22:46:25Z",
+   "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/56",
+   "name": "TrimCI_202511_1e3",
+   "hamiltonian": "4fe_4s_54e_36o",
+   "energy": -326.81,
+   "method": "TrimCI",
+   "institutions": "University of Wisconsin - Madison",
+   "computeResourcesClassical": "Apple M1 Ultra, 20 cores",
+   "tracker": "variational-problems"
+  },
+  {
+   "createdAt": "2025-11-20T22:47:38Z",
+   "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/57",
+   "name": "TrimCI_202511_1e4",
+   "hamiltonian": "4fe_4s_54e_36o",
+   "energy": -326.913,
+   "method": "TrimCI",
+   "institutions": "University of Wisconsin - Madison",
+   "runtimeClassical": 900,
+   "computeResourcesClassical": "Apple M1 Ultra, 20 cores",
+   "tracker": "variational-problems"
+  },
+  {
+   "createdAt": "2025-11-20T22:51:19Z",
+   "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/58",
+   "name": "TrimCI_202511_6e7",
+   "hamiltonian": "4fe_4s_54e_36o",
+   "energy": -327.175,
+   "method": "TrimCI",
+   "institutions": "University of Wisconsin - Madison",
+   "runtimeClassical": 50400,
+   "computeResourcesClassical": "12 Node \u00d7 2 \u00d7 AMD EPYC 7713 64C 2GHz = 1536 cores",
+   "tracker": "variational-problems"
+  },
+  {
+   "createdAt": "2025-11-21T21:03:25Z",
+   "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/63",
+   "name": "Single_path_MC_49x648",
+   "circuit": "operator_loschmidt_echo_49x648",
+   "observableValue": 0.808,
+   "method": "Single-path Monte Carlo",
+   "institutions": "University of Chicago, IBM, Algorithmiq, EPFL, Flatiron Institute",
+   "runtimeClassical": 640,
+   "computeResourcesClassical": "Apple M1 Max 64GB",
+   "tracker": "observable-estimations"
+  },
+  {
+   "createdAt": "2025-11-21T21:05:47Z",
+   "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/64",
+   "name": "Single_path_MC_49x1296",
+   "circuit": "operator_loschmidt_echo_49x1296",
+   "observableValue": 0.619,
+   "method": "Single-path Monte Carlo",
+   "institutions": "University of Chicago, IBM, Algorithmiq, EPFL, Flatiron Institute",
+   "runtimeClassical": 1492,
+   "computeResourcesClassical": "Apple M1 Max 64GB",
+   "tracker": "observable-estimations"
+  },
+  {
+   "createdAt": "2025-11-21T21:06:52Z",
+   "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/65",
+   "name": "Single_path_MC_70x1872",
+   "circuit": "operator_loschmidt_echo_70x1872",
+   "observableValue": 0.614,
+   "method": "Single-path Monte Carlo",
+   "institutions": "University of Chicago, IBM, Algorithmiq, EPFL, Flatiron Institute",
+   "runtimeClassical": 1890,
+   "computeResourcesClassical": "Apple M1 Max 64GB",
+   "tracker": "observable-estimations"
+  }
+ ]
+}

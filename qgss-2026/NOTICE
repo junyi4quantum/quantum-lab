@@ -1,0 +1,11 @@
+The notebooks in this directory are derived from the Qiskit Global Summer School 2026 labs,
+https://github.com/qiskit-community/qgss-2026 , Copyright IBM / Qiskit community contributors,
+licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0).
+
+Changes made here:
+- every TODO cell filled in with my own solution;
+- the online grader (qc_grader) replaced by local checks in self_check.py;
+- hardware calls put behind RUN_ON_HARDWARE flags with a local-simulator fallback;
+- a few upstream bugs fixed (listed in README.md);
+- lab-3/lab3_support.py and lab-4/tracker_snapshot.json added.
+lab-4/utils/ is copied unchanged from the upstream repository.
