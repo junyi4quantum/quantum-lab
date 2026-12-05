@@ -1,0 +1,11 @@
+{
+ "backend": "ibm_fez",
+ "sampler_job": "dc9n79q47qes73bjvf50",
+ "estimator_job": "dc9n7acaia7s73eq8fl0",
+ "counts": {
+  "1": 500,
+  "0": 500
+ },
+ "ev": -0.015609586052180453,
+ "std": 0.018106049636930285
+}
