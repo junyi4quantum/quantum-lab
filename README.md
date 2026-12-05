@@ -60,7 +60,7 @@ Where something didn't work the first time, the notebook says so and shows the f
 | **06 · error correction** | [Repetition & Shor codes](notebooks/06-error-correction/01_repetition_and_shor_codes.ipynb) | Qiskit dynamic circuits | Shor code corrects all 36 single-qubit error cases (F = 1.000000) |
 | | [Surface-code threshold](notebooks/06-error-correction/02_surface_code_threshold_stim.ipynb) | Stim + PyMatching | threshold ≈ 0.67%; Λ(5→7) = 3.4 at p = 0.2% |
 | **07 · hardware** | [Transpilation & routing](notebooks/07-hardware/01_transpilation_and_routing.ipynb) | Qiskit transpiler | noise-aware layout ESP 0.85 vs. 0.67 trivial; heavy-hex routing costs |
-| | [Experiments on IBM Quantum hardware](notebooks/07-hardware/02_ibm_hardware_experiments.ipynb) | Qiskit Runtime | GHZ to 12 qubits, tomography, teleportation, RB, repetition code, ZNE on a Heron QPU *(runs in progress)* |
+| | [Experiments on IBM Quantum hardware](notebooks/07-hardware/02_ibm_hardware_experiments.ipynb) | Qiskit Runtime | 11 experiments on `ibm_fez` (137 s QPU): CHSH S = 2.675, Bell F = 0.958, repetition-code suppression d = 3 → 5 |
 | **08 · Q# & cross-SDK** | [Q# basics & teleportation](notebooks/08-qsharp/01_qsharp_basics_and_teleportation.ipynb) | Q# (QDK) | Q# operations driven from Python; noisy teleportation with `DepolarizingNoise` |
 | | [Grover in Q#](notebooks/08-qsharp/02_qsharp_grover_search.ipynb) | Q# | P ≥ 0.95 up to n = 10; π/4·√N oracle-call scaling |
 | | [Resource estimation](notebooks/08-qsharp/03_qsharp_resource_estimation.ipynb) | Q# Resource Estimator | 32-bit multiplier: 4.6 × 10⁵ physical qubits, 64 ms (gate_ns_e3) |
@@ -68,7 +68,7 @@ Where something didn't work the first time, the notebook says so and shows the f
 | **09 · challenges** | [Part 1](notebooks/09-challenges/01_challenges_part1.ipynb) | PennyLane | swap test, Hadamard test, 1-CNOT state prep, quantum Zeno |
 | | [Part 2](notebooks/09-challenges/02_challenges_part2.ipynb) | PennyLane | GHZ game, variational compilation, optimal cloner (5/6), bomb tester |
 | **10 · projects** | [TFIM quantum phase transition](notebooks/10-projects/01_tfim_quantum_phase_transition.ipynb) | SciPy + PennyLane | h_c = 1.026 from finite-size scaling; HVA-VQE fidelity ≥ 0.9989 across the transition |
-| | [Quantum random number generator](notebooks/10-projects/02_quantum_random_number_generator.ipynb) | Qiskit + IBM hardware | NIST-style test battery, min-entropy, von Neumann and Toeplitz extraction *(hardware run in progress)* |
+| | [Quantum random number generator](notebooks/10-projects/02_quantum_random_number_generator.ipynb) | Qiskit + IBM hardware | 160k bits from `ibm_fez`: raw bits fail monobit (bias), Toeplitz-extracted bits pass all tests |
 | | [QAOA vs. Goemans–Williamson](notebooks/10-projects/03_qaoa_vs_goemans_williamson.ipynb) | NumPy (validated vs. Qiskit) | GW 0.95–0.97 vs. QAOA p = 3 0.89–0.95 on 48 instances |
 
 ## Gallery
@@ -82,6 +82,28 @@ Where something didn't work the first time, the notebook says so and shows the f
 | ![](figures/04_vqc_decision_boundary.png) | ![](figures/05_zne_extrapolation.png) | ![](figures/08_re_qubit_models.png) |
 | VQC decision boundary | Zero-noise extrapolation | Fault-tolerant cost by qubit technology |
 
+
+## Results on real quantum hardware
+
+All raw counts and calibration snapshots are in [`data/hardware/`](data/hardware); analysis in
+[`07-hardware/02`](notebooks/07-hardware/02_ibm_hardware_experiments.ipynb).
+
+| experiment | `ibm_fez` (IBM Heron r2) | IQM Garnet | ideal |
+|---|---|---|---|
+| CHSH value S(π/4) | 2.675 | 2.752 (max) | 2.828 |
+| Bell-state fidelity (tomography) | 0.958 | 0.960 | 1 |
+| GHZ-8 population raw / readout-mitigated | 0.844 / 0.926 | 0.772 / 0.859 | 1 |
+| GHZ-12 population raw / mitigated | 0.788 / 0.891 | — | 1 |
+| teleportation fidelity: feed-forward / deferred | 0.943 / 0.969 | — | 1 |
+| Grover n = 3 success | 0.779 | — | 0.945 |
+| repetition code, logical error of \|1_L⟩: bare / d = 3 / d = 5 | 6.8% / 2.1% / 0.58% | — | — |
+| ZNE mean \|error\|: raw → readout → linear ZNE | 0.050 → 0.021 → 0.010 | — | 0 |
+| single-qubit RB error per Clifford | 2.3e-4 | — | — |
+
+<p align="center">
+  <img src="figures/07_hw_ghz.png" width="48%"/>
+  <img src="figures/07_hw_repetition_code.png" width="48%"/>
+</p>
 
 ## Things that bit me (and are now handled in the code)
 
