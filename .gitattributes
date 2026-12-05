@@ -1,0 +1,8 @@
+# GitHub language statistics: notebooks are Python code (their size is dominated by embedded figures,
+# which would otherwise make the whole repository read as "Jupyter Notebook").
+*.ipynb linguist-language=Python
+# Generated / data files are not source code.
+figures/** linguist-generated=true
+data/** linguist-generated=true
+qgss-2026/hardware/** linguist-generated=true
+docs/assets/** linguist-generated=true

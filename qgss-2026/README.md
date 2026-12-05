@@ -1,3 +1,5 @@
+<sub>[quantum-lab](../README.md) / qgss-2026</sub>
+
 # Qiskit Global Summer School 2026 — my solutions
 
 Worked solutions to the five QGSS 2026 labs, executed end to end on my laptop.
