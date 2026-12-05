@@ -99,6 +99,8 @@ All raw counts and calibration snapshots are in [`data/hardware/`](data/hardware
 | repetition code, logical error of \|1_L⟩: bare / d = 3 / d = 5 | 6.8% / 2.1% / 0.58% | — | — |
 | ZNE mean \|error\|: raw → readout → linear ZNE | 0.050 → 0.021 → 0.010 | — | 0 |
 | single-qubit RB error per Clifford | 2.3e-4 | — | — |
+| dynamic-circuit GHZ-12, P(0…0) + P(1…1) ([QGSS Lab 2](qgss-2026/lab-2/QGSS2026_Lab2.ipynb)) | 0.396 | — | 1 |
+| kicked Ising, 12-qubit ring, mean \|error\|: raw → readout → ZNE ([Kim 2023 replication](notebooks/12-paper-replications/06_kim2023_kicked_ising_zne.ipynb)) | 0.037 → 0.026 → 0.015 | — | 0 |
 
 <p align="center">
   <img src="figures/07_hw_ghz.png" width="48%"/>
@@ -130,22 +132,24 @@ All raw counts and calibration snapshots are in [`data/hardware/`](data/hardware
 | | [Mitarai et al. 2018 — quantum circuit learning](notebooks/12-paper-replications/03_mitarai2018_quantum_circuit_learning.ipynb) | PennyLane | x², eˣ, sin πx, \|x\| fitted with RMSE 0.030–0.038; parameter shift = autodiff |
 | | [Schuld et al. 2021 — data re-uploading as Fourier series](notebooks/12-paper-replications/04_schuld2021_fourier_expressivity.ipynb) | PennyLane | spectrum = {−r…r}; degree-5 target needs r ≥ 5 (MSE 0.034 → 3e-5) |
 | | [Huang et al. 2020 — classical shadows](notebooks/12-paper-replications/05_huang2020_classical_shadows.ipynb) | NumPy | snapshot variance 2.8 / 8.9 / 27.0 vs. 3^k bound; error ∝ N^−1/2 for 249 observables |
-| | [Kim et al. 2023 — kicked Ising + ZNE (12 qubits)](notebooks/12-paper-replications/06_kim2023_kicked_ising_zne.ipynb) | Qiskit + Aer | mean error 0.049 unmitigated → 0.009 with ZNE on a FakeFez noise model |
+| | [Kim et al. 2023 — kicked Ising + ZNE (12 qubits)](notebooks/12-paper-replications/06_kim2023_kicked_ising_zne.ipynb) | Qiskit + Aer | mean error 0.049 → 0.009 with ZNE (FakeFez model); on `ibm_fez` 0.037 → 0.015 |
 
 ## Qiskit Global Summer School 2026
 
 [`qgss-2026/`](qgss-2026/) has my solutions to all five QGSS 2026 labs (Apache-2.0 upstream material; see its
 [README](qgss-2026/README.md) and [NOTICE](qgss-2026/NOTICE)). The labs cover transpilation, dynamic circuits, error
 mitigation (PNA, TREX, PEC, shaded lightcones), optimisation with QAOA/PCE, and sample-based quantum diagonalisation.
-The online grader is replaced by local checks (`self_check.py`), and each lab runs end to end without an IBM Quantum
-account, using labelled local stand-ins where the original needs a QPU.
+The online grader is replaced by local checks (`self_check.py`). Every hardware cell sits behind a `RUN_ON_HARDWARE` flag:
+the committed notebooks load the results of my run on `ibm_fez` (stored in `qgss-2026/hardware/`), and fall back to labelled
+local stand-ins when no stored result exists, so each lab also runs end to end without an IBM Quantum account.
 
-| Lab | Headline (local run) |
-|---|---|
-| 1 · transpilation | 15-qubit GHZ: depth 125 → 33, fidelity 0.41 → 0.47 on a FakeTorino noise model |
-| 2 · dynamic circuits | 12-qubit constant-depth GHZ with mid-circuit measurement + feed-forward: P(GHZ) = 0.60 |
-| 3 · error mitigation | ⟨Z₇⟩ 0.858 → 0.980 with PEC + shaded lightcones; sampling overhead γ² 8.2 → 1.7 |
-| 4 · utility workflows | number partitioning via PCE (11 qubits for 160 numbers); SQD for N₂ (pipeline check, stand-in samples) |
+| Lab | Local simulation | `ibm_fez` |
+|---|---|---|
+| 1 · transpilation | 15-qubit GHZ: depth 125 → 33, fidelity 0.41 → 0.47 (FakeTorino) | — |
+| 2 · dynamic circuits | 12-qubit constant-depth GHZ, P(GHZ) = 0.60 | **0.40** |
+| 3 · error mitigation | PNA 10q 9.24 → 10.00; ⟨Z₇⟩ 0.858 → 0.980 (PEC + SLC) | **PNA 8.95 → 9.87 (ideal 10); ⟨Z₇⟩ 0.866 → 0.898; SLC cuts γ² 18.9 → 1.35** |
+| 4b · optimisation (PCE) | partition difference 1429–2659 (shot noise only) | **TREX 231, ZNE 1179, none 1255** (of 78010) |
+| 4c · SQD for N₂ | −108.840 Ha from synthetic samples | **−108.837 Ha** (CCSD −108.910); 2000/2000 distinct raw bitstrings |
 
 ## Repository layout
 
