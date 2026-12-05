@@ -124,8 +124,9 @@ pytest                                    # 34 unit tests for the qlab helpers
 python scripts/run_all_notebooks.py --module 01-foundations   # re-execute a module (or omit --module for all)
 ```
 
-Tested on Windows 11 and Ubuntu (CI) with Python 3.12. Re-executing everything takes roughly 1.5–2 hours on a 12-core laptop;
-the longest notebooks are the TFIM project (~30 min), ZNE (~10 min) and barren plateaus (~7 min).
+Tested on Windows 11 and Ubuntu (CI) with Python 3.12. Re-executing all notebooks takes about 2 hours on a 12-core laptop (last full run: 1 h 55 min);
+the longest are the QAOA-vs-Goemans–Williamson benchmark and the TFIM project (15–50 min each, depending on CPU load),
+then barren plateaus and ZNE (~5 min each).
 
 **Conventions.** Fixed random seeds everywhere; figures use a colour-blind-safe (Okabe–Ito) palette via `qlab.set_style()`
 and are written to `figures/` by `qlab.savefig`; bitstrings follow Qiskit's little-endian order unless stated otherwise.
