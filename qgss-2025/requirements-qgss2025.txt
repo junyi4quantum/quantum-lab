@@ -1,0 +1,18 @@
+# QGSS 2025 labs, pinned to the stack they were written for (Qiskit 2.1, Runtime 0.41). Python 3.12.
+# Use a separate virtual environment from the main repo (which runs Qiskit 2.6):
+#   python -m venv .venv-qgss2025 ; .venv-qgss2025\Scripts\activate ; pip install -r qgss-2025/requirements-qgss2025.txt
+# Lab 3's plot_gate_map uses the Graphviz program if installed (https://graphviz.org/download/), else a built-in fallback.
+qiskit[visualization]==2.1.1
+qiskit-ibm-runtime==0.41.1
+qiskit-aer==0.17.1
+qiskit-addon-sqd==0.11.0
+ffsim==0.0.86
+pyscf==2.15.1
+rustworkx==0.18.1
+numpy==2.2.6
+scipy==1.18.1
+matplotlib==3.11.2
+pylatexenc==2.11
+ipywidgets==8.1.9
+pillow==13.0.0
+jupyter

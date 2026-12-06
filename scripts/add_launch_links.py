@@ -86,6 +86,8 @@ def main():
         changed += process(p, "requirements-colab.txt")
     for p in sorted((ROOT / "qgss-2026").glob("lab-*/*.ipynb")):
         changed += process(p, "qgss-2026/requirements-qgss.txt")
+    for p in sorted((ROOT / "qgss-2025").glob("lab-*/*.ipynb")):
+        changed += process(p, "qgss-2025/requirements-qgss2025.txt")
     print(f"{changed} notebooks updated")
 
 

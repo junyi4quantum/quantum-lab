@@ -17,6 +17,7 @@ cirq-core==1.7.0
 stim==1.16.0
 pymatching==2.4.0
 pylatexenc             # mpl circuit drawer
+qutip==5.3.1           # Lindblad master equation (05/05)
 
 # Notebook tooling
 jupyterlab

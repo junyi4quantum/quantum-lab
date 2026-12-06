@@ -5,7 +5,7 @@
 
 <p align="center">
   <b>Hands-on quantum computing, from single qubits to fault-tolerant resource estimates.</b><br/>
-  51 executed notebooks · solved Qiskit Global Summer School 2026 labs · 6 paper replications · 5 SDKs · runs on real IBM Quantum hardware
+  54 executed notebooks · solved Qiskit Global Summer School 2025 and 2026 labs · 6 paper replications · 5 SDKs · runs on real IBM Quantum hardware
 </p>
 
 <p align="center">
@@ -17,6 +17,7 @@
   <a href="#curriculum">Curriculum</a> ·
   <a href="#results-on-real-quantum-hardware">Hardware results</a> ·
   <a href="#qiskit-global-summer-school-2026">QGSS 2026</a> ·
+  <a href="#qiskit-global-summer-school-2025">QGSS 2025</a> ·
   <a href="#paper-replications">Replications</a> ·
   <a href="#gallery">Gallery</a> ·
   <a href="#getting-started">Getting started</a> ·
@@ -34,9 +35,9 @@ Where something did not work the first time, the notebook says so and shows the 
 
 <div align="center">
 
-| **51** | **12** | **5** | **6** | **2** | **42** |
+| **54** | **12** | **10** | **6** | **2** | **42** |
 |:-:|:-:|:-:|:-:|:-:|:-:|
-| executed notebooks | modules | QGSS 2026 labs | paper replications | quantum processors | unit tests |
+| executed notebooks | modules | QGSS labs (2025 + 2026) | paper replications | quantum processors | unit tests |
 
 </div>
 
@@ -62,17 +63,17 @@ a notebook-by-notebook summary, selected figures and references.
 | [**02 · Quantum algorithms**](notebooks/02-algorithms/README.md) | Oracle algorithms, Grover, QFT/QPE, Shor, amplitude estimation, HHL, walks | 8 | Shor factors 15 and 21; AE error slope −0.77 vs. −0.50 |
 | [**03 · Variational methods and Hamiltonian simulation**](notebooks/03-variational/README.md) | VQE, QAOA, Trotterisation, barren plateaus, optimisers | 5 | VQE within 1.2 × 10⁻⁵ Ha of FCI for H₂ |
 | [**04 · Quantum machine learning**](notebooks/04-qml/README.md) | Variational classifiers, quantum kernels, re-uploading, Born machines | 4 | kernel SVM 0.98 at tuned bandwidth |
-| [**05 · Noise and error mitigation**](notebooks/05-noise-mitigation/README.md) | Noise channels, readout mitigation, ZNE, randomized benchmarking | 4 | GHZ-8 population 0.716 → 0.985 |
+| [**05 · Noise and error mitigation**](notebooks/05-noise-mitigation/README.md) | Noise channels, readout mitigation, ZNE, randomized benchmarking, Lindblad dynamics, process tomography | 6 | GHZ-8 population 0.716 → 0.985 |
 | [**06 · Quantum error correction**](notebooks/06-error-correction/README.md) | Repetition and Shor codes, surface-code threshold | 2 | threshold ≈ 0.67 %, Λ(5→7) = 3.4 |
 | [**07 · Real quantum hardware**](notebooks/07-hardware/README.md) | Transpilation and experiments on IBM / IQM hardware | 2 | CHSH S = 2.675 on ibm_fez |
 | [**08 · Q# and cross-SDK work**](notebooks/08-qsharp/README.md) | Q#, resource estimation, four-SDK cross-check | 4 | identical states across 4 SDKs |
 | [**09 · Coding challenges**](notebooks/09-challenges/README.md) | Eight self-checking coding problems | 2 | optimal cloner at fidelity 5/6 |
-| [**10 · Projects**](notebooks/10-projects/README.md) | Phase transition, QRNG on hardware, QAOA vs. Goemans–Williamson | 3 | h_c = 1.026 by finite-size scaling |
+| [**10 · Projects**](notebooks/10-projects/README.md) | Phase transition, QRNG on hardware, QAOA vs. Goemans–Williamson, quantum Galton board | 4 | h_c = 1.026 by finite-size scaling |
 | [**11 · Applications**](notebooks/11-applications/README.md) | QKD, portfolio optimisation, option pricing, medical classification | 4 | QBER 0.254 under intercept–resend |
 | [**12 · Paper replications**](notebooks/12-paper-replications/README.md) | Six published results reproduced at small scale | 6 | 0.6924 QAOA bound reproduced |
 
 <details>
-<summary><b>Full notebook index</b> — all 51 notebooks with their headline results</summary>
+<summary><b>Full notebook index</b> — all 54 notebooks with their headline results</summary>
 
 <br/>
 
@@ -128,6 +129,8 @@ a notebook-by-notebook summary, selected figures and references.
 | [**Readout-error mitigation**](notebooks/05-noise-mitigation/02_readout_error_mitigation.ipynb)<br/><sub>Qiskit</sub> | GHZ-8 population 0.716 → 0.985 after correction | <a href="https://colab.research.google.com/github/junyi4quantum/quantum-lab/blob/main/notebooks/05-noise-mitigation/02_readout_error_mitigation.ipynb"><img src="https://img.shields.io/badge/Colab-F9AB00?logo=googlecolab&logoColor=white" alt="Open in Colab"/></a> <a href="https://kaggle.com/kernels/welcome?src=https://github.com/junyi4quantum/quantum-lab/blob/main/notebooks/05-noise-mitigation/02_readout_error_mitigation.ipynb"><img src="https://img.shields.io/badge/Kaggle-20BEFF?logo=kaggle&logoColor=white" alt="Open in Kaggle"/></a> |
 | [**Zero-noise extrapolation**](notebooks/05-noise-mitigation/03_zero_noise_extrapolation.ipynb)<br/><sub>Qiskit</sub> | mean bias −0.037 → −0.005 at equal spread | <a href="https://colab.research.google.com/github/junyi4quantum/quantum-lab/blob/main/notebooks/05-noise-mitigation/03_zero_noise_extrapolation.ipynb"><img src="https://img.shields.io/badge/Colab-F9AB00?logo=googlecolab&logoColor=white" alt="Open in Colab"/></a> <a href="https://kaggle.com/kernels/welcome?src=https://github.com/junyi4quantum/quantum-lab/blob/main/notebooks/05-noise-mitigation/03_zero_noise_extrapolation.ipynb"><img src="https://img.shields.io/badge/Kaggle-20BEFF?logo=kaggle&logoColor=white" alt="Open in Kaggle"/></a> |
 | [**Randomized benchmarking**](notebooks/05-noise-mitigation/04_randomized_benchmarking.ipynb)<br/><sub>Qiskit</sub> | interleaved RB: r_SX = 4.9e-4 vs. injected 5.0e-4 | <a href="https://colab.research.google.com/github/junyi4quantum/quantum-lab/blob/main/notebooks/05-noise-mitigation/04_randomized_benchmarking.ipynb"><img src="https://img.shields.io/badge/Colab-F9AB00?logo=googlecolab&logoColor=white" alt="Open in Colab"/></a> <a href="https://kaggle.com/kernels/welcome?src=https://github.com/junyi4quantum/quantum-lab/blob/main/notebooks/05-noise-mitigation/04_randomized_benchmarking.ipynb"><img src="https://img.shields.io/badge/Kaggle-20BEFF?logo=kaggle&logoColor=white" alt="Open in Kaggle"/></a> |
+| [**Lindblad open-system dynamics**](notebooks/05-noise-mitigation/05_lindblad_open_systems.ipynb)<br/><sub>QuTiP + Qiskit Aer</sub> | Liouvillian propagator ≡ Aer thermal-relaxation channel (F = 1.0000000000); entanglement sudden death at the predicted times | <a href="https://colab.research.google.com/github/junyi4quantum/quantum-lab/blob/main/notebooks/05-noise-mitigation/05_lindblad_open_systems.ipynb"><img src="https://img.shields.io/badge/Colab-F9AB00?logo=googlecolab&logoColor=white" alt="Open in Colab"/></a> <a href="https://kaggle.com/kernels/welcome?src=https://github.com/junyi4quantum/quantum-lab/blob/main/notebooks/05-noise-mitigation/05_lindblad_open_systems.ipynb"><img src="https://img.shields.io/badge/Kaggle-20BEFF?logo=kaggle&logoColor=white" alt="Open in Kaggle"/></a> |
+| [**Process tomography & χ matrix**](notebooks/05-noise-mitigation/06_process_fidelity_chi_matrix.ipynb)<br/><sub>Qiskit Aer</sub> | noisy-CNOT F<sub>pro</sub> 0.9629 vs exact 0.9622; positivity projection biases F by up to −0.08; SPAM inflates r 2.5× | <a href="https://colab.research.google.com/github/junyi4quantum/quantum-lab/blob/main/notebooks/05-noise-mitigation/06_process_fidelity_chi_matrix.ipynb"><img src="https://img.shields.io/badge/Colab-F9AB00?logo=googlecolab&logoColor=white" alt="Open in Colab"/></a> <a href="https://kaggle.com/kernels/welcome?src=https://github.com/junyi4quantum/quantum-lab/blob/main/notebooks/05-noise-mitigation/06_process_fidelity_chi_matrix.ipynb"><img src="https://img.shields.io/badge/Kaggle-20BEFF?logo=kaggle&logoColor=white" alt="Open in Kaggle"/></a> |
 
 **[06 · Quantum error correction](notebooks/06-error-correction/README.md)**
 
@@ -166,6 +169,7 @@ a notebook-by-notebook summary, selected figures and references.
 | [**TFIM quantum phase transition**](notebooks/10-projects/01_tfim_quantum_phase_transition.ipynb)<br/><sub>SciPy + PennyLane</sub> | h_c = 1.026 from finite-size scaling; HVA-VQE fidelity ≥ 0.9989 across the transition | <a href="https://colab.research.google.com/github/junyi4quantum/quantum-lab/blob/main/notebooks/10-projects/01_tfim_quantum_phase_transition.ipynb"><img src="https://img.shields.io/badge/Colab-F9AB00?logo=googlecolab&logoColor=white" alt="Open in Colab"/></a> <a href="https://kaggle.com/kernels/welcome?src=https://github.com/junyi4quantum/quantum-lab/blob/main/notebooks/10-projects/01_tfim_quantum_phase_transition.ipynb"><img src="https://img.shields.io/badge/Kaggle-20BEFF?logo=kaggle&logoColor=white" alt="Open in Kaggle"/></a> |
 | [**Quantum random number generator**](notebooks/10-projects/02_quantum_random_number_generator.ipynb)<br/><sub>Qiskit + IBM hardware</sub> | 160k bits from `ibm_fez`: raw bits fail monobit (bias), Toeplitz-extracted bits pass all tests | <a href="https://colab.research.google.com/github/junyi4quantum/quantum-lab/blob/main/notebooks/10-projects/02_quantum_random_number_generator.ipynb"><img src="https://img.shields.io/badge/Colab-F9AB00?logo=googlecolab&logoColor=white" alt="Open in Colab"/></a> <a href="https://kaggle.com/kernels/welcome?src=https://github.com/junyi4quantum/quantum-lab/blob/main/notebooks/10-projects/02_quantum_random_number_generator.ipynb"><img src="https://img.shields.io/badge/Kaggle-20BEFF?logo=kaggle&logoColor=white" alt="Open in Kaggle"/></a> |
 | [**QAOA vs. Goemans–Williamson**](notebooks/10-projects/03_qaoa_vs_goemans_williamson.ipynb)<br/><sub>NumPy (validated vs. Qiskit)</sub> | GW 0.95–0.97 vs. QAOA p = 3 0.89–0.95 on 48 instances | <a href="https://colab.research.google.com/github/junyi4quantum/quantum-lab/blob/main/notebooks/10-projects/03_qaoa_vs_goemans_williamson.ipynb"><img src="https://img.shields.io/badge/Colab-F9AB00?logo=googlecolab&logoColor=white" alt="Open in Colab"/></a> <a href="https://kaggle.com/kernels/welcome?src=https://github.com/junyi4quantum/quantum-lab/blob/main/notebooks/10-projects/03_qaoa_vs_goemans_williamson.ipynb"><img src="https://img.shields.io/badge/Kaggle-20BEFF?logo=kaggle&logoColor=white" alt="Open in Kaggle"/></a> |
+| [**Quantum Galton board**](notebooks/10-projects/04_quantum_galton_board.ipynb)<br/><sub>PennyLane + Qiskit Aer</sub> | exact to 2×10⁻¹⁶ (N ≤ 12); rail sampler beats peg board under noise, TVD 0.090 vs 0.247 at N = 8 | <a href="https://colab.research.google.com/github/junyi4quantum/quantum-lab/blob/main/notebooks/10-projects/04_quantum_galton_board.ipynb"><img src="https://img.shields.io/badge/Colab-F9AB00?logo=googlecolab&logoColor=white" alt="Open in Colab"/></a> <a href="https://kaggle.com/kernels/welcome?src=https://github.com/junyi4quantum/quantum-lab/blob/main/notebooks/10-projects/04_quantum_galton_board.ipynb"><img src="https://img.shields.io/badge/Kaggle-20BEFF?logo=kaggle&logoColor=white" alt="Open in Kaggle"/></a> |
 
 **[11 · Applications](notebooks/11-applications/README.md)**
 
@@ -248,6 +252,28 @@ local stand-ins when no stored result exists, so each lab runs end to end withou
 
 <sub>Upstream material © IBM / Qiskit community, Apache-2.0 — see [`qgss-2026/NOTICE`](qgss-2026/NOTICE).</sub>
 
+## Qiskit Global Summer School 2025
+
+[`qgss-2025/`](qgss-2025/README.md) holds the five QGSS 2025 labs as I solved them in July 2025: Qiskit patterns, famous
+experiments (double slit, CHSH, teleportation), QAOA under noise with layout selection and ZNE, sample-based quantum
+diagonalisation for N₂, and quantum error correction up to the gross code. All **29/29** graded exercises were accepted by
+the official grader at the time. The labs now re-run offline in a pinned Qiskit 2.1 environment with local checks, and
+[`ANSWERS.md`](qgss-2025/ANSWERS.md) compares every answer with the official solution, including one that passed the
+grader but was not general.
+
+<div align="center">
+
+| Lab | Local run | Hardware (2025) |
+|:--|:--|:--|
+| [**Lab 1 · famous experiments**](qgss-2025/lab-1/QGSS2025_Lab1.ipynb) | CHSH win probability 0.847 (classical 0.75); teleportation on FakeTorino P(0) = 0.984 | — |
+| [**Lab 2 · QAOA under noise**](qgss-2025/lab-2/QGSS2025_Lab2.ipynb) | 5-node Max-cut: P(solution) 0.64 / 0.72 / 0.78 on fake Brisbane / Sherbrooke / Torino | **`ibm_torino` ⟨H⟩ −2.752 → −3.568 with DD + twirling + TREX + ZNE** <sup>c</sup> |
+| [**Lab 3 · SQD for N₂**](qgss-2025/lab-3/QGSS2025_Lab3.ipynb) | −108.969 Ha from IBM's stored device samples (exact −109.047) | — |
+| [**Lab 4 · error correction**](qgss-2025/lab-4/QGSS2025_Lab4.ipynb) | Steane syndrome decoding; k = 2 (toric) vs 12 (gross) on 144 qubits | — |
+
+</div>
+
+<sub><sup>c</sup> Measured on a 5-qubit operator produced by a bug in my exercise-2 function (since fixed), not the intended 7-node problem; see the lab's notes. Upstream material © IBM / Qiskit community, Apache-2.0 — see [`qgss-2025/NOTICE`](qgss-2025/NOTICE).</sub>
+
 ## Paper replications
 
 Each replication states the claim being tested, reproduces it at small scale and ends with an explicit
@@ -323,15 +349,16 @@ nothing. On Kaggle, enable *Internet* in the notebook settings first. Hardware n
 
 Tested on Windows 11 and Ubuntu (CI) with Python 3.12. Re-executing every notebook takes about 2.5 hours on a 12-core
 laptop; the longest are the QAOA-vs-Goemans–Williamson benchmark and the TFIM project. The QGSS labs use their own
-pinned environment, described in [`qgss-2026/README.md`](qgss-2026/README.md).
+pinned environments, described in [`qgss-2026/README.md`](qgss-2026/README.md) and [`qgss-2025/README.md`](qgss-2025/README.md).
 
 <details>
 <summary><b>Repository layout</b></summary>
 
 ```
 quantum-lab/
-├── notebooks/            # 51 executed notebooks in 12 modules (outputs committed)
+├── notebooks/            # 54 executed notebooks in 12 modules (outputs committed)
 ├── qgss-2026/            # Qiskit Global Summer School 2026 labs, solved (own requirements file)
+├── qgss-2025/            # Qiskit Global Summer School 2025 labs, solved (pinned Qiskit 2.1 environment)
 ├── src/qlab/             # shared helpers: plotting style, state analysis, tomography, mitigation, circuit builders
 ├── tests/                # pytest suite: qlab helpers + QGSS self-checks (42 tests)
 ├── data/hardware/        # raw counts + calibration snapshots from IBM Quantum runs
@@ -381,5 +408,5 @@ lists are in each module README.
 
 ## License
 
-Released under the [MIT License](LICENSE). The notebooks under `qgss-2026/` are derived from Apache-2.0 material;
-see [`qgss-2026/NOTICE`](qgss-2026/NOTICE).
+Released under the [MIT License](LICENSE). The notebooks under `qgss-2025/` and `qgss-2026/` are derived from Apache-2.0
+material; see [`qgss-2025/NOTICE`](qgss-2025/NOTICE) and [`qgss-2026/NOTICE`](qgss-2026/NOTICE).

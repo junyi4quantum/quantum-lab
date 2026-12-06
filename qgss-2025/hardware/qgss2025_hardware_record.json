@@ -1,0 +1,18 @@
+{
+  "source": "my QGSS 2025 Lab 2 notebook, bonus section 'Running on Hardware' (outputs preserved from the original run)",
+  "date": "July 2025 (QGSS 2025)",
+  "backend": "ibm_torino",
+  "problem": "QAOA p=2 'bonus' Max-cut from QGSS 2025 Lab 2, intended 7-node graph",
+  "transpiler_seed": 39,
+  "accumulated_2q_error_best_seed": 0.196,
+  "estimator_noisy_simulator_trained_energy": -3.4519754802451974,
+  "estimator_hardware_no_em": -2.7524438387003,
+  "estimator_hardware_em_dd_twirling_trex_zne": -3.567502442055907,
+  "sampler_hardware_histogram": "lab2_ibm_torino_2025_sampler.png",
+  "lab0_bonus_job": {
+    "backend": "ibm_torino",
+    "job_id": "d1v6vghracrs738cu430",
+    "note": "GHZ-3 submitted; result cell failed in the original notebook (circuit measured twice), counts not recorded"
+  },
+  "caveat": "the cost operator was built with my Exercise-2 function, which used the global n = 5, so the measured operator was a 5-qubit Hamiltonian with wrapped indices (its ground energy is -11.0), not the 7-node Max-cut; values are genuine hardware measurements of that operator"
+}

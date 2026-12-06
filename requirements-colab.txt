@@ -11,3 +11,4 @@ qdk
 scikit-learn
 networkx
 pylatexenc
+qutip

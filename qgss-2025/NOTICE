@@ -1,0 +1,14 @@
+QGSS 2025 material
+
+The notebooks in this folder start from the Qiskit Global Summer School 2025 labs,
+https://github.com/qiskit-community/qgss-2025, Copyright IBM / Qiskit community, licensed under the
+Apache License, Version 2.0 (full text in LICENSE-qgss-2025).
+
+Files taken unchanged from that repository: lab-1/happy.png, lab-1/grumpy.png, lab-2/utils.py,
+lab-3/utils/N2_device_bitarray.npy, lab-3/utils/backend_target_v20.pkl, lab-3/utils/backend_target_v21.pkl,
+lab-4/lab4_util.py.
+
+Modifications (2025-2026, Emmanuel Olorunsogo): exercise solutions; removal of account credentials and of the
+qc-grader dependency; local checks in self_check.py (two reference functions in it are adapted from the official
+solution notebooks of the same repository); RUN_ON_HARDWARE flags and fake-backend stand-ins (lab_setup.py);
+completion of unfinished ungraded cells; added notes and cells marked "Note"; recorded hardware results in hardware/.
